@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pool Afterlife | Solana liquidity observatory</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><div class="kicker">SOLANA RESEARCH / LIQUIDITY OBSERVATORY</div><h1>Pool Afterlife</h1>
+<p class="lead">What happens after a pool launches? Compare observed day-7 trading across Solana DEX cohorts, without mistaking today's reserves for yesterday's liquidity.</p>
+<div id="source" class="pill" aria-live="polite">Loading source snapshot…</div></header>
+<div id="app" hidden>
+<section class="hero" aria-labelledby="overview"><h2 id="overview">Snapshot at a glance</h2><div id="mode"></div><div class="cards" id="metrics"></div></section>
+<section id="cohort" aria-labelledby="compare"><h2 id="compare">Day-7 trading by DEX</h2><p id="comparison-note" class="muted"></p><div id="groups"></div></section>
+<section aria-labelledby="evidence"><h2 id="evidence">Trace the evidence</h2><label for="dex">DEX</label> <select id="dex"><option value="">All DEXs</option></select> <a href="snapshot.json" download>Download snapshot JSON</a>
+<div class="scroll" tabindex="0" aria-label="Pool evidence table"><table><thead><tr><th>Pool</th><th>DEX</th><th>Created (UTC)</th><th>Reserve at capture</th><th>24h volume at capture</th><th>Day-7 activity</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<section id="methods"><h2>How to read this</h2><ul><li>The historical cohort uses four 6-hour launch windows across six preselected DEXs. Within each group, we spread up to six picks over up to two provider pages. This is a time-spread sample, not all Solana launches.</li>
+<li>Day 7 is a 24-hour window starting seven days after the first whole UTC hour at or after pool creation. Active means at least $100 summed non-anomalous indexed swap volume. This is observed trading, not a measure of historical liquidity or an investment signal.</li>
+<li>We page through each exact day-7 window. An empty window counts as no indexed swaps only when launch-hour swaps can be verified. Unfinished or unverified windows stay unknown. Rates are hidden below 12 measured pools. No indexed swaps is not proof a pool had no transactions anywhere.</li></ul>
+<p>Data provided by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> / <a href="https://www.geckoterminal.com/">GeckoTerminal</a>.</p></section></main>
+<script type="module" src="app.mjs"></script></body></html>
